@@ -1,930 +1,557 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Rezvi Islam Khan — Physics Undergraduate, After Effects Editor, Newsletter Writer & Creative Developer.">
-  <title>Rezvi Islam Khan — Portfolio</title>
-  
-  <!-- Favicon using precision SVG mark -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cg transform='rotate(-30 12 12)'%3E%3Ccircle cx='7.3' cy='3.2' r='1.45'/%3E%3Crect x='5.5' y='4.7' width='3.6' height='14.6' rx='1.8'/%3E%3Crect x='14.9' y='4.7' width='3.6' height='14.6' rx='1.8'/%3E%3Ccircle cx='16.7' cy='20.8' r='1.45'/%3E%3C/g%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rezvi Islam Khan — Physics, Code &amp; Motion</title>
+  <meta name="description" content="Rezvi Islam Khan — Physics undergraduate, After Effects motion editor, creative developer and writer of the Inkxaro newsletter. Interactive tools, motion design and physics, explained visually.">
+  <meta name="author" content="Rezvi Islam Khan">
+  <link rel="canonical" href="https://rezvi3.github.io/">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)">
 
-  <!-- Fonts: Inter variable + Instrument Serif italic -->
+  <!-- Social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rezvi3.github.io/">
+  <meta property="og:title" content="Rezvi Islam Khan — Physics, Code & Motion">
+  <meta property="og:description" content="Physics undergraduate, motion editor & creative developer. Interactive tools, motion design and physics, explained visually.">
+  <meta property="og:image" content="https://rezvi3.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rezvi Islam Khan — Physics, Code & Motion">
+  <meta name="twitter:description" content="Physics undergraduate, motion editor & creative developer.">
+  <meta name="twitter:image" content="https://rezvi3.github.io/assets/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Theme bootstrap: runs before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        d.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/profile.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
-</head>
-<body style="background:#0a0a0a;color:#fff">
-  <!-- Interactive 3D WebGL Neon Tubes Canvas Layer -->
-  <div id="tubes-bg-wrap" class="tubes-bg-wrap" aria-hidden="true">
-    <canvas id="tubes-canvas" class="tubes-canvas"></canvas>
-  </div>
-  <div class="tubes-ambient-scrim" aria-hidden="true"></div>
 
-  <!-- Subtle Grain Layer -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rezvi Islam Khan",
+    "url": "https://rezvi3.github.io/",
+    "image": "https://rezvi3.github.io/assets/profile.jpg",
+    "jobTitle": "Physics Undergraduate, Motion Editor & Creative Developer",
+    "email": "mailto:rezvi.main@gmail.com",
+    "sameAs": [
+      "https://github.com/rezvi3",
+      "https://www.linkedin.com/in/rezvi-islam-khan",
+      "https://www.youtube.com/@revizual01",
+      "https://substack.com/@inkxaro"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.5 15.6V8.4l6.3 3.6-6.3 3.6Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93a1.4 1.4 0 1 1 2.79 0v4.93h2.79ZM6.88 8.56a1.68 1.68 0 1 0 0-3.37 1.68 1.68 0 0 0 0 3.37Zm1.39 9.94v-8.37H5.5v8.37h2.77Z"/></symbol>
+      <symbol id="i-substack" viewBox="0 0 24 24"><path fill="currentColor" d="M22.54 8.24H1.46V5.41h21.08v2.83ZM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46ZM22.54 0H1.46v2.84h21.08V0Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></g></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></g></symbol>
+      <symbol id="i-vol-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></g></symbol>
+      <symbol id="i-vol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></symbol>
+      <symbol id="i-atom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></g></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.83 2.83 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2v-3Zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2v-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 17h20M4 17v-4M20 17v-4M2 9c3 0 5 4 10 4s7-4 10-4M8 12.4V17M12 13v4M16 12.4V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v.01M8.5 12h.01M15.5 12h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-20 12 12)"/><circle cx="20.4" cy="9" r="1.4" fill="currentColor"/></g></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="field" class="field" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Mobile Backdrop Overlay -->
-  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+  <!-- ===================== Header ===================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <a class="brand" href="#top" aria-label="Rezvi Islam Khan — home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-name">Rezvi<span class="brand-dot">.</span></span>
+      </a>
 
-  <!-- Header / Navigation (3-Column Liquid-Metal Grid) -->
-  <header class="header">
-    <!-- Left: Brand Logo -->
-    <a href="#top" class="logo appear appear--scale" aria-label="Portfolio" style="--d: 0.08s;">
-      <svg class="logo-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <g transform="rotate(-30 12 12)">
-          <circle cx="7.3" cy="3.2" r="1.45"/>
-          <rect x="5.5" y="4.7" width="3.6" height="14.6" rx="1.8"/>
-          <rect x="14.9" y="4.7" width="3.6" height="14.6" rx="1.8"/>
-          <circle cx="16.7" cy="20.8" r="1.45"/>
-        </g>
-      </svg>
-      <span>PORTFOLIO</span>
-    </a>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#work">Work</a>
+        <a class="nav-link" href="#studio">Studio</a>
+        <a class="nav-link" href="#notebook">Notebook</a>
+        <a class="nav-link" href="#writing">Writing</a>
+        <a class="nav-link nav-link--mobile" href="#contact">Contact</a>
+      </nav>
 
-    <!-- Center: Liquid-Metal Navigation Pills -->
-    <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="#about" class="nav-link appear appear--scale" style="--d: 0.16s;">About</a>
-      <a href="#skills" class="nav-link appear appear--soft" style="--d: 0.24s;">Skills</a>
-      <a href="#projects" class="nav-link appear appear--scale" style="--d: 0.32s;">Projects</a>
-      <a href="#creative" class="nav-link appear appear--soft" style="--d: 0.40s;">Creative</a>
-      <a href="#writing" class="nav-link appear appear--scale" style="--d: 0.48s;">Writing</a>
-      <a href="#links" class="nav-link appear appear--soft" style="--d: 0.56s;">Connect</a>
-      <a href="#links" class="nav-link nav-link--mobile-cta" style="--d: 0.64s;">Get in Touch</a>
-    </nav>
-
-    <!-- Right: Header CTA + Mobile Burger -->
-    <div class="header-right">
-      <a href="#links" class="btn btn-solid header-cta appear appear--scale" style="--d: 0.34s;">Get in Touch</a>
-
-      <button type="button" class="burger-toggle appear appear--scale" id="burger-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" style="--d: 0.34s;">
-        <div class="burger-bars" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </button>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#contact">Let’s talk</a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Page Main Wrapper -->
-  <main id="top" class="page-main">
-    
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-container">
-        <!-- Hero Content -->
-        <div class="hero-copy">
-          <!-- Sparkle Badge -->
-          <div class="badge appear appear--pop" style="--d: 0.22s;">
-            <svg class="badge-star" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-              <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/>
-            </svg>
-            <span>Physics • Motion Graphics • Creative Code</span>
-          </div>
+  <main id="main">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="status-pill" data-anim style="--d:.05s">
+          <span class="status-dot" aria-hidden="true"></span>
+          Available for collaborations
+        </p>
 
-          <!-- Editorial Masked Headline -->
-          <h1 class="hero-title">
-            <span class="headline-line"><span class="headline-inner appear appear--mask" style="--d: 0.42s;">Exploring <em>physics & creativity</em></span></span>
-            <span class="headline-line"><span class="headline-inner appear appear--mask" style="--d: 0.62s;">through code and motion.</span></span>
-          </h1>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line"><span data-anim style="--d:.15s">I turn <em>physics</em></span></span>
+          <span class="line"><span data-anim style="--d:.25s">into code, motion</span></span>
+          <span class="line"><span data-anim style="--d:.35s">&amp; stories.</span></span>
+        </h1>
 
-          <!-- Animated H3 Banner Header: Fades in, slides up, reduces blur for each letter -->
-          <h3 class="hero-banner-h3 blur-slide-heading" data-animate="letter-blur" data-delay="0.15" data-stagger="0.018" aria-label="Interactive Physics • Kinetic Visuals • Creative Code">
-            Interactive Physics • Kinetic Visuals • Creative Code
-          </h3>
+        <p class="hero-lede" data-anim style="--d:.5s">
+          I’m <strong>Rezvi Islam Khan</strong> — a Physics undergraduate, After Effects motion editor and creative developer.
+          I build interactive tools, explain hard ideas visually, and write about it all in <a class="inline-link" href="#writing">Inkxaro</a>.
+        </p>
 
-          <!-- Lede Subheading -->
-          <p class="lede appear appear--soft" style="--d: 0.82s;">
-            I am <strong>Rezvi Islam Khan</strong>, a Physics undergraduate, After Effects motion editor, and newsletter writer building skills at the intersection of science and digital technology.
-          </p>
-
-          <!-- Hero Action Buttons -->
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-solid btn-hero appear appear--btn" style="--d: 0.96s;">Explore Projects</a>
-            <a href="#writing" class="btn btn-hero-ghost btn-hero appear appear--side" style="--d: 1.10s;">Read Inkxaro</a>
-          </div>
-        </div>
-
-        <!-- Hero Visual Profile Frame -->
-        <div class="hero-visual appear appear--scale" style="--d: 0.65s;">
-          <div class="profile-card-glass">
-            <div class="profile-photo-wrapper">
-              <img src="PIC.jpg" alt="Rezvi Islam Khan" class="profile-img" width="480" height="600" loading="eager">
-            </div>
-            <h3 class="profile-name blur-slide-heading" data-animate="letter-blur" data-delay="0.75" data-stagger="0.035" aria-label="Rezvi Islam Khan">Rezvi Islam Khan</h3>
-            <div class="profile-tag">
-              <div class="status-dot"></div>
-              <span>Available for collaborations</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Metrics Bar -->
-      <div class="stats-bar">
-        <div class="stat appear appear--stat" style="--d: 1.12s;">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="pill-l" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
-                <stop offset="1" stop-color="#3a3a3a" stop-opacity="0.62"/>
-              </linearGradient>
-              <linearGradient id="pill-r" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#3a3a3a" stop-opacity="0.38"/>
-                <stop offset="1" stop-color="#ffffff" stop-opacity="0.62"/>
-              </linearGradient>
-            </defs>
-            <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pill-l)"/>
-            <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pill-r)"/>
-            <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#4a4a4a"/>
-          </svg>
-          <span>Physics Undergraduate & Computational Science</span>
-        </div>
-
-        <div class="stat appear appear--stat" style="--d: 1.28s;">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#ffffff"/>
-            <path d="M12 7.1v7.4M8.15 12.35L12 16.2l3.85-3.85" stroke="#111111" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>After Effects Motion & Video Storytelling</span>
-        </div>
-
-        <div class="stat appear appear--stat" style="--d: 1.44s;">
-          <svg class="stat-icon stat-icon-wide" viewBox="0 0 40 22" fill="none" aria-hidden="true">
-            <circle cx="10.2" cy="11" r="9.2" fill="#2b2b2b"/>
-            <polygon points="7.2,5.2 8.4,2.5 10,4.6" fill="#2b2b2b"/>
-            <polygon points="13.2,5.2 12,2.5 10.4,4.6" fill="#2b2b2b"/>
-            <ellipse cx="10.2" cy="12.1" rx="4.15" ry="3.7" fill="#f4f4f4"/>
-            <circle cx="8.9" cy="11.8" r="0.7" fill="#1a1a1a"/>
-            <circle cx="11.5" cy="11.8" r="0.7" fill="#1a1a1a"/>
-            <circle cx="20.2" cy="11" r="9.2" fill="#ffffff"/>
-            <circle cx="17.6" cy="10" r="1.7" fill="#111111"/>
-            <circle cx="22.8" cy="10" r="1.7" fill="#111111"/>
-            <ellipse cx="20.2" cy="12.2" rx="1.2" ry="0.8" fill="#111111"/>
-            <path d="M18.2 14.2c.8 1.1 3.2 1.1 4 0" stroke="#111111" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-            <circle cx="30.2" cy="11" r="9.2" fill="#f26b1d"/>
-            <text x="30.2" y="15.1" fill="#ffffff" font-family="'Inter', system-ui, sans-serif" font-weight="700" font-size="12.5" text-anchor="middle">e</text>
-          </svg>
-          <span>Inkxaro Newsletter Writer & Creator</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section-container">
-      <div class="section-header scroll-reveal">
-        <div class="section-tag">About Me</div>
-        <h2 class="section-title">Bridging <em>curiosity</em> with visual execution.</h2>
-        <h3 class="section-banner-h3 blur-slide-heading" data-animate="letter-blur" aria-label="Theoretical Rigor Meets Dynamic Visual Craft">Theoretical Rigor Meets Dynamic Visual Craft</h3>
-        <p class="section-desc">A multidisciplinary journey spanning theoretical physics, video post-production, and programming.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="liquid-card scroll-reveal stagger-1">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Physics Undergraduate</h3>
-          <p class="card-text">
-            Studying fundamental laws of nature, analytical problem-solving, and mathematical modeling to understand physical systems and complex dynamics.
-          </p>
-        </div>
-
-        <div class="liquid-card scroll-reveal stagger-2">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-8v-2h8v2zm0-4h-8v-2h8v2zm0-4h-8V7h8v2z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">After Effects & Motion Editor</h3>
-          <p class="card-text">
-            Transforming concepts into high-retention video stories, seamless motion graphics, visual effects, and kinetic typography that capture audience focus.
-          </p>
-        </div>
-
-        <div class="liquid-card scroll-reveal stagger-3">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Software & Web Development</h3>
-          <p class="card-text">
-            Building robust foundational skills in C++, Python, HTML, CSS, and modern UI engineering, crafting ultra-responsive, zero-latency digital experiences.
-          </p>
-        </div>
-
-        <div class="liquid-card scroll-reveal stagger-4">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Newsletter Writer (Inkxaro)</h3>
-          <p class="card-text">
-            Authoring deep-dive essays on physics, personal growth, creativity, and technology, delivering thought-provoking perspectives straight to reader inboxes.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="section-container">
-      <div class="section-header scroll-reveal">
-        <div class="section-tag">Skills & Tools</div>
-        <h2 class="section-title">Technical & <em>creative toolkit</em>.</h2>
-        <h3 class="section-banner-h3 blur-slide-heading" data-animate="letter-blur" aria-label="Computational Precision & Production-Ready Workflows">Computational Precision & Production-Ready Workflows</h3>
-        <p class="section-desc">Technologies and craft disciplines honed through dedicated practice and production.</p>
-      </div>
-
-      <div class="skills-layout">
-        <!-- Category 1: Programming & Systems -->
-        <div class="skill-group-card scroll-reveal stagger-1">
-          <div class="skill-group-header">
-            <div class="skill-group-title">Programming & Systems</div>
-            <span class="skill-group-count">6 Disciplines</span>
-          </div>
-          <div class="pills-grid">
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">TypeScript</span>
-              <span class="tech-pill-type">Typed JS</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">React 19</span>
-              <span class="tech-pill-type">UI</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">n8n Automation</span>
-              <span class="tech-pill-type">Workflows</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Python</span>
-              <span class="tech-pill-type">Scripting</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">C++</span>
-              <span class="tech-pill-type">Core</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">WebGL / Canvas</span>
-              <span class="tech-pill-type">Graphics</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 2: Motion & Creative -->
-        <div class="skill-group-card scroll-reveal stagger-2">
-          <div class="skill-group-header">
-            <div class="skill-group-title">Motion Design & Video Editing</div>
-            <span class="skill-group-count">4 Disciplines</span>
-          </div>
-          <div class="pills-grid">
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Adobe After Effects</span>
-              <span class="tech-pill-type">Advanced</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Motion Graphics</span>
-              <span class="tech-pill-type">Visuals</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Video Post-Production</span>
-              <span class="tech-pill-type">Editing</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Visual Effects (VFX)</span>
-              <span class="tech-pill-type">Design</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 3: Growth & Writing -->
-        <div class="skill-group-card scroll-reveal stagger-3">
-          <div class="skill-group-header">
-            <div class="skill-group-title">Writing & Community Growth</div>
-            <span class="skill-group-count">3 Focus Areas</span>
-          </div>
-          <div class="pills-grid">
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Newsletter Publishing</span>
-              <span class="tech-pill-type">Editorial</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Digital Growth Strategy</span>
-              <span class="tech-pill-type">Marketing</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-pill-dot"></span>
-              <span class="tech-pill-name">Content Crafting</span>
-              <span class="tech-pill-type">Storytelling</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Programming Projects Section -->
-    <section id="projects" class="section-container">
-      <div class="section-header scroll-reveal">
-        <div class="section-tag">Featured Projects</div>
-        <h2 class="section-title">Engineered with <em>precision</em>.</h2>
-        <h3 class="section-banner-h3 blur-slide-heading" data-animate="letter-blur" aria-label="Interactive Applications & Engineering Platforms">Interactive Applications & Engineering Platforms</h3>
-        <p class="section-desc">Full-stack automation platforms, real-time audio-reactive studios, and computational physics experiments.</p>
-      </div>
-
-      <!-- Flagship Showcase Project 1: The Complete n8n Automation Engineering Handbook -->
-      <div class="liquid-card flagship-project-card scroll-reveal">
-        <div class="flagship-project-layout">
-          <!-- Thumbnail Visual Showcase -->
-          <div class="project-thumbnail-wrapper">
-            <a href="https://rezvi3.github.io/n8n-automation-engineering-handbook/" target="_blank" rel="noopener noreferrer" class="project-thumbnail-link" aria-label="Open The Complete n8n Automation Engineering Handbook">
-              <div class="project-thumbnail-box">
-                <img src="n8n-handbook-preview.jpg" alt="The Complete n8n Automation Engineering Handbook" class="project-thumbnail-img" width="1600" height="900" loading="lazy">
-                <div class="thumbnail-badge-row">
-                  <span class="preview-badge live-badge" style="border-color:rgba(234, 75, 60, 0.45);background:rgba(20, 10, 12, 0.85);">
-                    <span class="live-pulse-dot" style="background:#ea4b3c;box-shadow:0 0 8px #ea4b3c;"></span>
-                    <span>Live Handbook</span>
-                  </span>
-                  <span class="preview-badge tech-badge">n8n v1.75+ Verified</span>
-                </div>
-                <div class="thumbnail-hover-action">
-                  <div class="play-action-circle" style="background:#ea4b3c;box-shadow:0 0 24px rgba(234,75,60,0.65);">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                    </svg>
-                  </div>
-                  <span class="action-text">Launch Engineering Handbook &rarr;</span>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Project Details & Specs -->
-          <div class="flagship-project-content">
-            <div class="project-card-top">
-              <div class="card-icon-bubble" style="background:rgba(234, 75, 60, 0.14);border-color:rgba(234, 75, 60, 0.38);color:#ff6e5e;">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-              </div>
-              <div class="flagship-status-pills">
-                <span class="mini-tag flagship-highlight-tag" style="background:rgba(234, 75, 60, 0.2);border-color:rgba(234, 75, 60, 0.45);color:#ff8577;">Flagship Platform</span>
-                <span class="mini-tag">React 19 &bull; TypeScript &bull; Tailwind</span>
-              </div>
-            </div>
-
-            <h3 class="flagship-title">
-              <a href="https://rezvi3.github.io/n8n-automation-engineering-handbook/" target="_blank" rel="noopener noreferrer">
-                The Complete n8n Automation Engineering Handbook
-              </a>
-            </h3>
-
-            <p class="card-text flagship-text">
-              The ultimate zero-to-professional enterprise workflow orchestration and automation engineering curriculum platform inspired by thestoryarchive.net design system. Features 8 stages, 31 technical modules, interactive JSON path extractor, live browser expression sandbox, node selection decision trees, 20+ production troubleshooting matrix, and seamless dual-theme persistence.
-            </p>
-
-            <!-- Metrics Matrix Grid -->
-            <div class="flagship-metrics-grid">
-              <div class="metric-card">
-                <span class="metric-num">8 Stages</span>
-                <span class="metric-name">31 Deep Modules</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-num">20+ Traps</span>
-                <span class="metric-name">Diagnostic Matrix</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-num">Dual Theme</span>
-                <span class="metric-name">Zero-FOUT Archival</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-num">Interactive</span>
-                <span class="metric-name">Expression Sandbox</span>
-              </div>
-            </div>
-
-            <div class="project-tags-list">
-              <span class="mini-tag">React 19</span>
-              <span class="mini-tag">TypeScript 5.7</span>
-              <span class="mini-tag">Tailwind CSS</span>
-              <span class="mini-tag">n8n Orchestration</span>
-              <span class="mini-tag">LangChain AI Agents</span>
-              <span class="mini-tag">Docker / DevOps</span>
-              <span class="mini-tag">Mermaid.js</span>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flagship-actions">
-              <a href="https://rezvi3.github.io/n8n-automation-engineering-handbook/" target="_blank" rel="noopener noreferrer" class="btn btn-solid btn-project">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                <span>Live Handbook</span>
-              </a>
-              <a href="https://rezvi3.github.io/n8n-automation-engineering-handbook/#tools" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-project">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="3"></circle>
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-                <span>Interactive Lab</span>
-              </a>
-              <a href="https://github.com/rezvi3/n8n-automation-engineering-handbook" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-project" title="View Source on GitHub">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Flagship Showcase Project 2: OSCILLO Audio Visualizer -->
-      <div class="liquid-card flagship-project-card scroll-reveal">
-        <div class="flagship-project-layout">
-          <!-- Thumbnail Visual Showcase -->
-          <div class="project-thumbnail-wrapper">
-            <a href="https://rezvi3.github.io/audio-visualizer/" target="_blank" rel="noopener noreferrer" class="project-thumbnail-link" aria-label="Open OSCILLO live studio">
-              <div class="project-thumbnail-box">
-                <img src="audio-visualizer-preview.jpg" alt="OSCILLO Audio Visualizer &amp; XY Oscilloscope Studio" class="project-thumbnail-img" width="1600" height="900" loading="lazy">
-                <div class="thumbnail-badge-row">
-                  <span class="preview-badge live-badge">
-                    <span class="live-pulse-dot"></span>
-                    <span>Live Studio</span>
-                  </span>
-                  <span class="preview-badge tech-badge">Web Audio API</span>
-                </div>
-                <div class="thumbnail-hover-action">
-                  <div class="play-action-circle">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                  </div>
-                  <span class="action-text">Launch Live Studio &rarr;</span>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Project Details & Specs -->
-          <div class="flagship-project-content">
-            <div class="project-card-top">
-              <div class="card-icon-bubble">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M12 3v18"></path>
-                  <path d="M3 12h18"></path>
-                </svg>
-              </div>
-              <div class="flagship-status-pills">
-                <span class="mini-tag flagship-highlight-tag">Flagship Project</span>
-                <span class="mini-tag">React 19 &bull; TypeScript</span>
-              </div>
-            </div>
-
-            <h3 class="flagship-title">
-              <a href="https://rezvi3.github.io/audio-visualizer/" target="_blank" rel="noopener noreferrer">
-                OSCILLO // Precision Transducer &amp; Audio-Reactive Studio
-              </a>
-            </h3>
-
-            <p class="card-text flagship-text">
-              A broadcast-grade real-time audio-reactive XY Lissajous visualizer and precision transducer laboratory showcase. Bridges wave mechanics with motion design via discrete Web Audio L/R channel splitting, continuous harmonic ratio synthesis, additive neon bloom phosphor glow, built-in procedural synthwave, and 4K/60fps transparent alpha video export for video editors.
-            </p>
-
-            <!-- Metrics Matrix Grid -->
-            <div class="flagship-metrics-grid">
-              <div class="metric-card">
-                <span class="metric-num">15+</span>
-                <span class="metric-name">XY Presets</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-num">2048</span>
-                <span class="metric-name">FFT Analysis</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-num">4K / 60</span>
-                <span class="metric-name">Alpha Video Export</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-num">Stereo</span>
-                <span class="metric-name">Vector L vs R</span>
-              </div>
-            </div>
-
-            <div class="project-tags-list">
-              <span class="mini-tag">React 19</span>
-              <span class="mini-tag">TypeScript</span>
-              <span class="mini-tag">Web Audio API</span>
-              <span class="mini-tag">Lissajous Synthesis</span>
-              <span class="mini-tag">Phosphor Bloom</span>
-              <span class="mini-tag">Canvas 2D / WebGL</span>
-              <span class="mini-tag">MediaRecorder 4K</span>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flagship-actions">
-              <a href="https://rezvi3.github.io/audio-visualizer/" target="_blank" rel="noopener noreferrer" class="btn btn-solid btn-project">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://rezvi3.github.io/audio-visualizer/#studio" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-project">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="3"></circle>
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-                <span>Launch Studio</span>
-              </a>
-              <a href="https://github.com/rezvi3/audio-visualizer" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-project" title="View Source on GitHub">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1: Physics Simulation / Portfolio Engine -->
-        <div class="liquid-card project-card-compact scroll-reveal stagger-1">
-          <div class="project-card-top">
-            <div class="card-icon-bubble">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-            </div>
-            <span class="mini-tag">C++ & Python</span>
-          </div>
-          <h3 class="card-title">Computational Physics Algorithms</h3>
-          <p class="card-text">
-            Numerical models and computational algorithms exploring orbital mechanics, particle systems, and differential equation solvers.
-          </p>
-          <div class="project-tags-list" style="margin-top: auto; padding-top: 1rem;">
-            <span class="mini-tag">C++</span>
-            <span class="mini-tag">Python</span>
-            <span class="mini-tag">Numerical Analysis</span>
-          </div>
-        </div>
-
-        <!-- Project 2: Creative Growth & Analytics -->
-        <div class="liquid-card project-card-compact scroll-reveal stagger-2">
-          <div class="project-card-top">
-            <div class="card-icon-bubble">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                <polyline points="17 6 23 6 23 12"></polyline>
-              </svg>
-            </div>
-            <span class="mini-tag">Analytics</span>
-          </div>
-          <h3 class="card-title">Digital Marketing Growth Engine</h3>
-          <p class="card-text">
-            Audience acquisition strategies, retention optimization funnels, and creative asset pipelines built for creator brand expansion.
-          </p>
-          <div class="project-tags-list" style="margin-top: auto; padding-top: 1rem;">
-            <span class="mini-tag">Strategy</span>
-            <span class="mini-tag">Growth</span>
-            <span class="mini-tag">Retention</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Creative Work Section (After Effects & Motion Studio) -->
-    <section id="creative" class="section-container">
-      <div class="section-header scroll-reveal">
-        <div class="section-tag">Creative Studio</div>
-        <h2 class="section-title">Motion graphics & <em>visual craft</em>.</h2>
-        <h3 class="section-banner-h3 blur-slide-heading" data-animate="letter-blur" aria-label="Kinetic Typography, Visual Effects & 3D Lighting">Kinetic Typography, Visual Effects & 3D Lighting</h3>
-        <p class="section-desc">High-retention video post-production, kinetic typography, and physics visualization.</p>
-      </div>
-
-      <div class="creative-showcase-grid">
-        <div class="liquid-card scroll-reveal stagger-1">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Motion Graphics & Dynamic Titles</h3>
-          <p class="card-text">
-            Kinetic typography, seamless speed ramping, spatial audio mastering, and custom graphic transitions crafted in Adobe After Effects for maximum viewer retention.
-          </p>
-          <div class="project-tags-list">
-            <span class="mini-tag">After Effects</span>
-            <span class="mini-tag">Kinetic Type</span>
-            <span class="mini-tag">Motion Design</span>
-          </div>
-        </div>
-
-        <div class="liquid-card video-showcase-card scroll-reveal stagger-2">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-          </div>
-          <h3 class="card-title">Video Editing & Post-Production</h3>
-          <p class="card-text">
-            Hook construction, auditory retention markers, frame-by-frame pacing, and cinematic color grading tuned for high viral engagement across modern video platforms.
-          </p>
-
-          <!-- Video Preview Player (starts preview at 23s) -->
-          <div class="video-preview-box">
-            <div class="video-preview-inner">
-              <video class="edit-preview-video" poster="video-edit-poster.jpg" playsinline webkit-playsinline x5-playsinline loop muted autoplay preload="auto">
-                <source src="mortals-edit.mp4#t=23" type="video/mp4">
-              </video>
-              <div class="video-preview-badge">
-                <span class="preview-pulse-dot"></span>
-                <span>Edit Preview (0:23+)</span>
-              </div>
-              <div class="video-controls-bar">
-                <button type="button" class="video-control-btn play-pause-btn" aria-label="Pause video">
-                  <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-                    <rect x="6" y="4" width="4" height="16" rx="1.5"></rect>
-                    <rect x="14" y="4" width="4" height="16" rx="1.5"></rect>
-                  </svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="display:none;">
-                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                  </svg>
-                </button>
-                <button type="button" class="video-control-btn sound-toggle-btn" aria-label="Unmute audio">
-                  <svg class="icon-muted" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-                    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-                  </svg>
-                  <svg class="icon-unmuted" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="display:none;">
-                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                  </svg>
-                  <span class="sound-label">Audio</span>
-                </button>
-                <div class="video-progress-container" title="Seek Preview">
-                  <div class="video-progress-bar"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-tags-list">
-            <span class="mini-tag">Mortals One Piece Edit</span>
-            <span class="mini-tag">After Effects</span>
-            <span class="mini-tag">Sound Design</span>
-            <span class="mini-tag">Color Grading</span>
-          </div>
-        </div>
-
-        <div class="liquid-card scroll-reveal stagger-3">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Physics & Scientific Visualization</h3>
-          <p class="card-text">
-            Translating complex physics formulas, quantum mechanics principles, and mathematical abstractions into elegant, intuitive 2D/3D visual animations.
-          </p>
-          <div class="project-tags-list">
-            <span class="mini-tag">Scientific Visualization</span>
-            <span class="mini-tag">Infographics</span>
-            <span class="mini-tag">2D/3D Animation</span>
-          </div>
-        </div>
-
-        <div class="liquid-card scroll-reveal stagger-4">
-          <div class="card-icon-bubble">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Visual Effects (VFX) & Compositing</h3>
-          <p class="card-text">
-            Clean plate reconstruction, screen replacements, camera motion tracking, particle simulations, and seamless multi-layer compositing.
-          </p>
-          <div class="project-tags-list">
-            <span class="mini-tag">VFX</span>
-            <span class="mini-tag">Compositing</span>
-            <span class="mini-tag">Tracking</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Writing / Newsletter Section -->
-    <section id="writing" class="section-container">
-      <div class="section-header scroll-reveal">
-        <div class="section-tag">Newsletter</div>
-        <h2 class="section-title">Inkxaro — <em>Thoughtful writing</em>.</h2>
-        <h3 class="section-banner-h3 blur-slide-heading" data-animate="letter-blur" aria-label="Essays on Nature, Code & Systems">Essays on Nature, Code & Systems</h3>
-        <p class="section-desc">Essays exploring physics, creativity, technological shifts, and philosophy.</p>
-      </div>
-
-      <div class="newsletter-hero-card scroll-reveal stagger-1">
-        <div class="newsletter-glow-border"></div>
-        <div class="newsletter-inner">
-          <div class="newsletter-icon-frame">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </div>
-
-          <div class="newsletter-copy">
-            <div class="newsletter-badge-line">
-              <span class="badge" style="margin-bottom: 0;">Substack Publication</span>
-            </div>
-            <h3 class="newsletter-headline">Inkxaro Newsletter by Rezvi Islam Khan</h3>
-            <p class="newsletter-description">
-              Join curious minds receiving thoughtful essays where physics intuition meets modern digital creativity. Clear concepts, deep perspectives, and no fluff.
-            </p>
-          </div>
-
-          <div class="newsletter-action-box">
-            <a href="https://substack.com/@inkxaro" target="_blank" class="btn btn-solid btn-hero" style="width: 100%;">
-              <span>Subscribe on Substack</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <span class="newsletter-subtext">Free weekly essays • Unsubscribe anytime</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Connect / Links Section -->
-    <section id="links" class="section-container">
-      <div class="section-header scroll-reveal">
-        <div class="section-tag">Direct Channels</div>
-        <h2 class="section-title">Let's <em>connect</em> & collaborate.</h2>
-        <h3 class="section-banner-h3 blur-slide-heading" data-animate="letter-blur" aria-label="Open for Research, Video & Creative Development">Open for Research, Video & Creative Development</h3>
-        <p class="section-desc">Reach out for video editing projects, development discussions, or editorial inquiries.</p>
-      </div>
-
-      <div class="connect-links-grid">
-        <!-- Substack -->
-        <a href="https://substack.com/@inkxaro" target="_blank" class="liquid-card connect-card scroll-reveal stagger-1">
-          <div class="connect-card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
-            </svg>
-          </div>
-          <div class="connect-card-info">
-            <span class="connect-label">Newsletter</span>
-            <h3 class="connect-name">Inkxaro Substack</h3>
-            <span class="connect-handle">@inkxaro</span>
-          </div>
-          <div class="connect-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- YouTube -->
-        <a href="https://www.youtube.com/@revizual01" target="_blank" rel="noopener noreferrer" class="liquid-card connect-card scroll-reveal stagger-2">
-          <div class="connect-card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </div>
-          <div class="connect-card-info">
-            <span class="connect-label">Video Channel</span>
-            <h3 class="connect-name">YouTube</h3>
-            <span class="connect-handle">@revizual01</span>
-          </div>
-          <div class="connect-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- GitHub -->
-        <a href="https://github.com/rezvi3" target="_blank" class="liquid-card connect-card scroll-reveal stagger-3">
-          <div class="connect-card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-          </div>
-          <div class="connect-card-info">
-            <span class="connect-label">Code Repositories</span>
-            <h3 class="connect-name">GitHub</h3>
-            <span class="connect-handle">@rezvi3</span>
-          </div>
-          <div class="connect-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/rezvi-islam-khan" target="_blank" class="liquid-card connect-card scroll-reveal stagger-4">
-          <div class="connect-card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-            </svg>
-          </div>
-          <div class="connect-card-info">
-            <span class="connect-label">Professional Profile</span>
-            <h3 class="connect-name">LinkedIn</h3>
-            <span class="connect-handle">rezvi-islam-khan</span>
-          </div>
-          <div class="connect-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Email -->
-        <a href="mailto:rezvi.main@gmail.com" class="liquid-card connect-card scroll-reveal stagger-5">
-          <div class="connect-card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </div>
-          <div class="connect-card-info">
-            <span class="connect-label">Direct Contact</span>
-            <h3 class="connect-name">Email</h3>
-            <span class="connect-handle">rezvi.main@gmail.com</span>
-          </div>
-          <div class="connect-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <a href="#top" class="footer-logo">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <g transform="rotate(-30 12 12)">
-                <circle cx="7.3" cy="3.2" r="1.45"/>
-                <rect x="5.5" y="4.7" width="3.6" height="14.6" rx="1.8"/>
-                <rect x="14.9" y="4.7" width="3.6" height="14.6" rx="1.8"/>
-                <circle cx="16.7" cy="20.8" r="1.45"/>
-              </g>
-            </svg>
-            <span>Rezvi Islam Khan</span>
+        <div class="hero-actions" data-anim style="--d:.6s">
+          <a class="btn btn-primary" href="#work">
+            View selected work
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg>
           </a>
-          <p class="footer-copy">© 2026 Rezvi Islam Khan. Exploring, creating, and learning.</p>
-        </div>
-
-        <div class="footer-right">
-          <a href="#top" class="btn btn-ghost footer-btn">
-            <span>Back to top ↑</span>
+          <a class="btn btn-ghost" href="https://substack.com/@inkxaro" target="_blank" rel="noopener noreferrer">
+            Read Inkxaro
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
           </a>
         </div>
-      </div>
-    </footer>
 
+        <dl class="hero-meta" data-anim style="--d:.7s">
+          <div><dt>Based in</dt><dd>Bangladesh</dd></div>
+          <div><dt>Local time</dt><dd><time data-clock>--:--</time> <span class="muted">GMT+6</span></dd></div>
+          <div><dt>Now building</dt><dd>AudioScribe</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-portrait" data-anim style="--d:.3s">
+        <div class="portrait-frame">
+          <picture>
+            <source srcset="assets/profile.webp" type="image/webp">
+            <img src="assets/profile.jpg" alt="Rezvi Islam Khan standing in front of a brick wall painted with physics equations" width="720" height="834" fetchpriority="high">
+          </picture>
+          <figcaption class="portrait-caption">
+            <span class="portrait-name">Rezvi Islam Khan</span>
+            <span class="portrait-role">Physics · Motion · Code</span>
+          </figcaption>
+        </div>
+        <span class="float-chip chip-a" aria-hidden="true"><em>E</em> = <em>mc</em>²</span>
+        <span class="float-chip chip-b" aria-hidden="true"><em>iħ</em> ∂ψ/∂t = Ĥψ</span>
+      </figure>
+    </section>
+
+    <!-- ===================== Marquee ===================== -->
+    <div class="marquee" aria-label="Tools and disciplines">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li>After Effects</li><li>TypeScript</li><li>React</li><li>Python</li><li>C++</li><li>WebGL &amp; Canvas</li><li>Web Audio API</li><li>n8n Automation</li><li>Motion Graphics</li><li>Quantum Mechanics</li><li>Numerical Methods</li><li>Storytelling</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li>After Effects</li><li>TypeScript</li><li>React</li><li>Python</li><li>C++</li><li>WebGL &amp; Canvas</li><li>Web Audio API</li><li>n8n Automation</li><li>Motion Graphics</li><li>Quantum Mechanics</li><li>Numerical Methods</li><li>Storytelling</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===================== About ===================== -->
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow"><span>01</span> About</p>
+        <h2 class="section-title" id="about-title">Bridging <em>curiosity</em> with visual execution.</h2>
+      </header>
+
+      <div class="bento">
+        <article class="card bento-intro" data-reveal>
+          <p class="bento-lead">
+            My work lives where <strong>theoretical rigor</strong> meets <strong>visual craft</strong>.
+            Physics taught me to break problems down to first principles; editing taught me pacing, rhythm and attention.
+            Code lets me combine both into things people can actually touch.
+          </p>
+          <p class="muted">
+            Lately that means audio-reactive visualizers, offline-first AI tools for Bangla speakers, an automation handbook,
+            and bilingual physics guides that help students revise smarter.
+          </p>
+        </article>
+
+        <article class="card stat-card" data-reveal>
+          <span class="stat-num" data-count="3">3</span>
+          <span class="stat-label">Live web apps shipped</span>
+        </article>
+        <article class="card stat-card" data-reveal>
+          <span class="stat-num"><span data-count="20">20</span>+</span>
+          <span class="stat-label">Physics study guides authored</span>
+        </article>
+        <article class="card stat-card" data-reveal>
+          <span class="stat-num" data-count="31">31</span>
+          <span class="stat-label">Modules in my n8n handbook</span>
+        </article>
+        <article class="card stat-card" data-reveal>
+          <span class="stat-num">4K</span>
+          <span class="stat-label">Alpha video export in OSCILLO</span>
+        </article>
+
+        <article class="card discipline" data-reveal>
+          <svg class="discipline-icon" aria-hidden="true"><use href="#i-atom"/></svg>
+          <h3>Physics</h3>
+          <p>Quantum mechanics, electrodynamics, statistical &amp; computational physics — modelling how systems really behave.</p>
+        </article>
+        <article class="card discipline" data-reveal>
+          <svg class="discipline-icon" aria-hidden="true"><use href="#i-film"/></svg>
+          <h3>Motion &amp; Video</h3>
+          <p>High-retention edits, kinetic typography, VFX and colour grading crafted in Adobe After Effects.</p>
+        </article>
+        <article class="card discipline" data-reveal>
+          <svg class="discipline-icon" aria-hidden="true"><use href="#i-code"/></svg>
+          <h3>Creative Code</h3>
+          <p>TypeScript, React, Python &amp; C++ — fast, accessible interfaces and real-time graphics on the web.</p>
+        </article>
+        <article class="card discipline" data-reveal>
+          <svg class="discipline-icon" aria-hidden="true"><use href="#i-pen"/></svg>
+          <h3>Writing</h3>
+          <p>Essays on physics, creativity, technology and growth for the Inkxaro newsletter.</p>
+        </article>
+      </div>
+
+      <!-- Toolkit -->
+      <div class="toolkit" data-reveal>
+        <div class="toolkit-group">
+          <h3 class="toolkit-title">Programming &amp; Systems</h3>
+          <ul class="chips">
+            <li>TypeScript</li><li>React 19</li><li>Python</li><li>C++</li><li>WebGL / Canvas</li><li>Web Audio API</li><li>n8n Automation</li><li>Android</li>
+          </ul>
+        </div>
+        <div class="toolkit-group">
+          <h3 class="toolkit-title">Motion Design &amp; Video</h3>
+          <ul class="chips">
+            <li>After Effects</li><li>Motion Graphics</li><li>Post-Production</li><li>VFX &amp; Compositing</li><li>Colour Grading</li><li>Sound Design</li>
+          </ul>
+        </div>
+        <div class="toolkit-group">
+          <h3 class="toolkit-title">Science &amp; Writing</h3>
+          <ul class="chips">
+            <li>Numerical Methods</li><li>Scientific Visualization</li><li>LaTeX Typesetting</li><li>Newsletter Publishing</li><li>Storytelling</li><li>Growth Strategy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Work ===================== -->
+    <section class="section container" id="work" aria-labelledby="work-title">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow"><span>02</span> Selected work</p>
+        <h2 class="section-title" id="work-title">Engineered with <em>precision</em>.</h2>
+        <p class="section-desc">Automation platforms, real-time audio-reactive studios, and offline-first tools.</p>
+      </header>
+
+      <!-- Featured: n8n -->
+      <article class="card feature" data-reveal style="--tint: 234 75 60">
+        <a class="feature-media" href="https://rezvi3.github.io/n8n-automation-engineering-handbook/" target="_blank" rel="noopener noreferrer" aria-label="Open The Complete n8n Automation Engineering Handbook (live site)">
+          <img src="assets/n8n-handbook.webp" alt="Dashboard of The Complete n8n Automation Engineering Handbook" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="media-badge"><span class="live-dot" aria-hidden="true"></span>Live</span>
+        </a>
+        <div class="feature-body">
+          <div class="feature-top">
+            <span class="tag tag-accent">Flagship platform</span>
+            <span class="tag">2026</span>
+          </div>
+          <h3 class="feature-title">The Complete n8n Automation Engineering Handbook</h3>
+          <p class="feature-text">
+            A zero-to-professional curriculum for workflow orchestration: 8 stages, 31 deep modules, an interactive JSON path extractor,
+            a live expression sandbox, node-selection decision trees and a 20+ entry production troubleshooting matrix — with dual-theme persistence.
+          </p>
+          <ul class="metrics">
+            <li><strong>8</strong><span>Stages</span></li>
+            <li><strong>31</strong><span>Modules</span></li>
+            <li><strong>20+</strong><span>Failure traps</span></li>
+          </ul>
+          <ul class="chips chips-sm">
+            <li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>LangChain agents</li><li>Mermaid.js</li>
+          </ul>
+          <div class="feature-actions">
+            <a class="btn btn-primary btn-sm" href="https://rezvi3.github.io/n8n-automation-engineering-handbook/" target="_blank" rel="noopener noreferrer">Open handbook <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/rezvi3/n8n-automation-engineering-handbook" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Featured: OSCILLO -->
+      <article class="card feature feature--flip" data-reveal style="--tint: 64 220 170">
+        <a class="feature-media" href="https://rezvi3.github.io/audio-visualizer/" target="_blank" rel="noopener noreferrer" aria-label="Open OSCILLO live studio">
+          <img src="assets/oscillo.webp" alt="OSCILLO audio visualizer showing glowing XY Lissajous figures" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="media-badge"><span class="live-dot" aria-hidden="true"></span>Live studio</span>
+        </a>
+        <div class="feature-body">
+          <div class="feature-top">
+            <span class="tag tag-accent">Flagship project</span>
+            <span class="tag">2026</span>
+          </div>
+          <h3 class="feature-title">OSCILLO — Audio-Reactive XY Oscilloscope Studio</h3>
+          <p class="feature-text">
+            A broadcast-grade, real-time Lissajous visualizer that bridges wave mechanics with motion design: discrete L/R channel splitting,
+            harmonic ratio synthesis, additive phosphor bloom, built-in procedural synthwave and transparent 4K/60 video export for editors.
+          </p>
+          <ul class="metrics">
+            <li><strong>15+</strong><span>XY presets</span></li>
+            <li><strong>2048</strong><span>FFT bins</span></li>
+            <li><strong>4K/60</strong><span>Alpha export</span></li>
+          </ul>
+          <ul class="chips chips-sm">
+            <li>React 19</li><li>TypeScript</li><li>Web Audio API</li><li>Canvas / WebGL</li><li>MediaRecorder</li>
+          </ul>
+          <div class="feature-actions">
+            <a class="btn btn-primary btn-sm" href="https://rezvi3.github.io/audio-visualizer/" target="_blank" rel="noopener noreferrer">Launch studio <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/rezvi3/audio-visualizer" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- More builds -->
+      <h3 class="subhead" data-reveal>More builds <span class="muted">— in progress &amp; experiments</span></h3>
+      <div class="project-grid">
+        <article class="card project" data-reveal>
+          <div class="project-top">
+            <svg class="project-icon" aria-hidden="true"><use href="#i-headphones"/></svg>
+            <span class="tag tag-progress">In development</span>
+          </div>
+          <h4 class="project-title">AudioScribe</h4>
+          <p class="project-text">A local-first AI audiobook generator that turns textbooks, papers and lecture notes into natural neural audio — entirely on-device, with a math-aware speech normaliser and progressive playback.</p>
+          <ul class="chips chips-sm"><li>WebAssembly TTS</li><li>PWA</li><li>Capacitor</li></ul>
+        </article>
+
+        <article class="card project" data-reveal>
+          <div class="project-top">
+            <svg class="project-icon" aria-hidden="true"><use href="#i-bridge"/></svg>
+            <span class="tag tag-progress">In development</span>
+          </div>
+          <h4 class="project-title">BhashaSetu <span class="bn" lang="bn">ভাষাসেতু</span></h4>
+          <p class="project-text">An offline Android dialect bridge that converts regional Bangla speech — Sylheti and Chattogram — into Standard Bangla and English, with hospital, civic and education modes.</p>
+          <ul class="chips chips-sm"><li>Android</li><li>Offline NLP</li><li>Bangla</li></ul>
+        </article>
+
+        <article class="card project" data-reveal>
+          <div class="project-top">
+            <svg class="project-icon" aria-hidden="true"><use href="#i-chat"/></svg>
+            <span class="tag">Private build</span>
+          </div>
+          <h4 class="project-title">Privy</h4>
+          <p class="project-text">A private cross-platform messenger for small, trusted circles — realtime 1:1 chat, optimistic UI, cursor pagination and row-level security on a zero-cost backend.</p>
+          <ul class="chips chips-sm"><li>Expo</li><li>React Native</li><li>Supabase</li></ul>
+        </article>
+
+        <article class="card project" data-reveal>
+          <div class="project-top">
+            <svg class="project-icon" aria-hidden="true"><use href="#i-orbit"/></svg>
+            <span class="tag">Ongoing</span>
+          </div>
+          <h4 class="project-title">Computational Physics</h4>
+          <p class="project-text">Numerical models exploring orbital mechanics, particle systems, root finding, interpolation and differential-equation solvers.</p>
+          <ul class="chips chips-sm"><li>C++</li><li>Python</li><li>Numerical analysis</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== Studio ===================== -->
+    <section class="section container" id="studio" aria-labelledby="studio-title">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow"><span>03</span> Creative studio</p>
+        <h2 class="section-title" id="studio-title">Motion graphics &amp; <em>visual craft</em>.</h2>
+        <p class="section-desc">High-retention post-production, kinetic typography and physics visualization.</p>
+      </header>
+
+      <div class="studio">
+        <article class="card reel" data-reveal>
+          <div class="reel-player">
+            <video class="reel-video" id="reel-video" poster="assets/video-poster.webp" playsinline muted loop preload="none" aria-label="Edit preview: Mortals — One Piece AMV">
+              <source data-src="assets/mortals-edit-preview.mp4" type="video/mp4">
+            </video>
+            <span class="media-badge"><span class="live-dot" aria-hidden="true"></span>Edit preview</span>
+            <div class="reel-controls">
+              <button class="reel-btn" id="reel-play" type="button" aria-label="Play video">
+                <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+                <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+              </button>
+              <div class="reel-progress" id="reel-progress" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="reel-progress-bar"></span>
+              </div>
+              <button class="reel-btn" id="reel-mute" type="button" aria-label="Unmute">
+                <svg class="icon icon-vol-off" aria-hidden="true"><use href="#i-vol-off"/></svg>
+                <svg class="icon icon-vol" aria-hidden="true"><use href="#i-vol"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="reel-info">
+            <div>
+              <h3>Mortals — One Piece edit</h3>
+              <p class="muted">Hook construction, beat-synced pacing, speed ramps and cinematic grading.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@revizual01" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg> More on YouTube</a>
+          </div>
+        </article>
+
+        <div class="studio-list">
+          <article class="card capability" data-reveal>
+            <svg class="discipline-icon" aria-hidden="true"><use href="#i-wave"/></svg>
+            <div>
+              <h3>Motion graphics &amp; titles</h3>
+              <p>Kinetic typography, speed ramping and custom transitions built for retention.</p>
+            </div>
+          </article>
+          <article class="card capability" data-reveal>
+            <svg class="discipline-icon" aria-hidden="true"><use href="#i-atom"/></svg>
+            <div>
+              <h3>Scientific visualization</h3>
+              <p>Turning equations and quantum ideas into intuitive 2D/3D animation.</p>
+            </div>
+          </article>
+          <article class="card capability" data-reveal>
+            <svg class="discipline-icon" aria-hidden="true"><use href="#i-layers"/></svg>
+            <div>
+              <h3>VFX &amp; compositing</h3>
+              <p>Motion tracking, screen replacements, particles and clean multi-layer composites.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Notebook ===================== -->
+    <section class="section container" id="notebook" aria-labelledby="notebook-title">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow"><span>04</span> Physics notebook</p>
+        <h2 class="section-title" id="notebook-title">Learning in <em>public</em>.</h2>
+        <p class="section-desc">Bilingual (Bangla / English) exam guides, viva prep and lecture notes I’ve written and typeset while studying.</p>
+      </header>
+
+      <ol class="ledger" data-reveal>
+        <li><span class="ledger-code">PHY-301</span><span class="ledger-name">Quantum Mechanics</span><span class="ledger-desc">Formalism, viva preparation &amp; exam solutions</span></li>
+        <li><span class="ledger-code">PHY-302</span><span class="ledger-name">Electrodynamics</span><span class="ledger-desc">Bilingual viva preparation master guide</span></li>
+        <li><span class="ledger-code">PHY-303</span><span class="ledger-name">Modern Physics</span><span class="ledger-desc">Relativity, wave–particle duality &amp; atomic structure</span></li>
+        <li><span class="ledger-code">PHY-304</span><span class="ledger-name">Statistical Mechanics</span><span class="ledger-desc">Complete lecture &amp; class notes</span></li>
+        <li><span class="ledger-code">PHY-306</span><span class="ledger-name">Nuclear Physics</span><span class="ledger-desc">Master revision guide</span></li>
+        <li><span class="ledger-code">PHY-308</span><span class="ledger-name">Computational Physics</span><span class="ledger-desc">Numerical methods exam solutions</span></li>
+        <li><span class="ledger-code">PHY-309</span><span class="ledger-name">Electronics Lab</span><span class="ledger-desc">Galvanometer, rectifier, transistor &amp; triode theory</span></li>
+        <li><span class="ledger-code">SSP</span><span class="ledger-name">Solid State Physics</span><span class="ledger-desc">Crystal bonding &amp; complete master guide</span></li>
+        <li><span class="ledger-code">SSC</span><span class="ledger-name">Science &amp; Math</span><span class="ledger-desc">Short-question banks &amp; MCQ techniques for school students</span></li>
+      </ol>
+    </section>
+
+    <!-- ===================== Writing ===================== -->
+    <section class="section container" id="writing" aria-labelledby="writing-title">
+      <article class="card newsletter" data-reveal>
+        <div class="newsletter-copy">
+          <p class="eyebrow"><span>05</span> Newsletter</p>
+          <h2 class="section-title" id="writing-title">Inkxaro — <em>thoughtful</em> writing.</h2>
+          <p class="section-desc">Essays where physics intuition meets modern digital creativity. Clear concepts, deep perspectives, no fluff.</p>
+          <ul class="chips"><li>Physics</li><li>Creativity</li><li>Technology</li><li>Personal growth</li></ul>
+        </div>
+        <div class="newsletter-cta">
+          <svg class="newsletter-mark" aria-hidden="true"><use href="#i-substack"/></svg>
+          <a class="btn btn-primary btn-lg" href="https://substack.com/@inkxaro" target="_blank" rel="noopener noreferrer">
+            Subscribe on Substack <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <span class="muted small">Free essays · Unsubscribe anytime</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section class="section container contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-head" data-reveal>
+        <p class="eyebrow"><span>06</span> Contact</p>
+        <h2 class="contact-title" id="contact-title">Have an idea?<br><em>Let’s build it.</em></h2>
+        <p class="section-desc">Open to video editing projects, development collaborations, research and editorial work.</p>
+
+        <div class="email-row">
+          <a class="btn btn-primary btn-lg" href="mailto:rezvi.main@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> rezvi.main@gmail.com
+          </a>
+          <button class="btn btn-ghost btn-lg copy-btn" id="copy-email" type="button" data-email="rezvi.main@gmail.com" aria-label="Copy email address">
+            <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+            <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <ul class="socials" data-reveal>
+        <li><a class="card social" href="https://github.com/rezvi3" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" aria-hidden="true"><use href="#i-github"/></svg>
+          <span class="social-text"><span class="social-name">GitHub</span><span class="social-handle">@rezvi3</span></span>
+          <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a></li>
+        <li><a class="card social" href="https://www.linkedin.com/in/rezvi-islam-khan" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+          <span class="social-text"><span class="social-name">LinkedIn</span><span class="social-handle">rezvi-islam-khan</span></span>
+          <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a></li>
+        <li><a class="card social" href="https://www.youtube.com/@revizual01" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+          <span class="social-text"><span class="social-name">YouTube</span><span class="social-handle">@revizual01</span></span>
+          <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a></li>
+        <li><a class="card social" href="https://substack.com/@inkxaro" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" aria-hidden="true"><use href="#i-substack"/></svg>
+          <span class="social-text"><span class="social-name">Substack</span><span class="social-handle">@inkxaro</span></span>
+          <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+        </a></li>
+      </ul>
+    </section>
   </main>
 
-  <!-- Smooth Momentum Scrolling, 3D Neon Tubes Engine & Dynamic Letter Blur Animation -->
-  <script src="lenis.min.js"></script>
-  <script src="smooth-scroll.js"></script>
-  <script src="tubes1.min.js"></script>
-  <script src="tubes-background.js"></script>
-  <script src="letter-blur-animation.js"></script>
-  <script src="script.js"></script>
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer container">
+    <p class="footer-name">Rezvi Islam Khan</p>
+    <p class="muted small">© <span data-year>2026</span> · Hand-built with HTML, CSS &amp; vanilla JS · <time data-clock>--:--</time> in Bangladesh</p>
+    <a class="btn btn-ghost btn-sm" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
