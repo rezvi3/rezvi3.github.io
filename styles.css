@@ -548,19 +548,7 @@ body::before {
 .capability { display: flex; gap: 1rem; align-items: flex-start; padding: 1.4rem; }
 .capability h3 { font-size: 1.05rem; margin-bottom: .35rem; }
 
-/* ---------- 13. Notebook ledger ---------- */
-.ledger { border-top: 1px solid var(--line); counter-reset: n; }
-.ledger li {
-  display: grid; grid-template-columns: 7rem 1fr 1.4fr; gap: 1rem; align-items: baseline;
-  padding: 1.15rem .4rem; border-bottom: 1px solid var(--line);
-  transition: padding .4s var(--ease-out), background-color .3s;
-}
-.ledger li:hover { padding-left: 1rem; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%); }
-.ledger-code { font: 500 .8rem/1 var(--font-mono); color: var(--accent); letter-spacing: .04em; }
-.ledger-name { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 550; letter-spacing: -0.02em; }
-.ledger-desc { color: var(--muted); font-size: .92rem; }
-
-/* ---------- 14. Newsletter ---------- */
+/* ---------- 13. Newsletter ---------- */
 .newsletter {
   display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem; align-items: center;
   padding: clamp(1.8rem, 5vw, 3.6rem);
@@ -659,8 +647,6 @@ body::before {
 
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: calc(var(--header-h) + 40px); gap: 3.5rem; }
   .toolkit { grid-template-columns: 1fr; gap: 1.6rem; }
-  .ledger li { grid-template-columns: 5rem 1fr; }
-  .ledger-desc { grid-column: 2; }
   .newsletter, .contact { grid-template-columns: 1fr; }
   .newsletter-cta { align-items: flex-start; text-align: left; }
 }
