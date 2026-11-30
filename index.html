@@ -94,6 +94,7 @@
       <symbol id="i-orbit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-20 12 12)"/><circle cx="20.4" cy="9" r="1.4" fill="currentColor"/></g></symbol>
       <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
       <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
@@ -165,7 +166,7 @@
         <dl class="hero-meta" data-anim style="--d:.7s">
           <div><dt>Based in</dt><dd>Bangladesh</dd></div>
           <div><dt>Local time</dt><dd><time data-clock>--:--</time> <span class="muted">GMT+6</span></dd></div>
-          <div><dt>Now building</dt><dd>AudioScribe</dd></div>
+          <div><dt>Now building</dt><dd>BhashaSetu</dd></div>
         </dl>
       </div>
 
@@ -218,7 +219,7 @@
         </article>
 
         <article class="card stat-card" data-reveal>
-          <span class="stat-num" data-count="3">3</span>
+          <span class="stat-num" data-count="4">4</span>
           <span class="stat-label">Live web apps shipped</span>
         </article>
         <article class="card stat-card" data-reveal>
@@ -349,19 +350,41 @@
         </div>
       </article>
 
+      <!-- Featured: AudioScribe -->
+      <article class="card feature" data-reveal style="--tint: 196 98 26">
+        <a class="feature-media" href="https://rezvi3.github.io/audioscribe/" target="_blank" rel="noopener noreferrer" aria-label="Open AudioScribe live neural audiobook studio">
+          <img src="assets/audioscribe.webp" alt="AudioScribe bilingual English and Bangla neural audiobook studio showing extracted chapters and math normalization" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="media-badge"><span class="live-dot" aria-hidden="true"></span>Live PWA + APK</span>
+        </a>
+        <div class="feature-body">
+          <div class="feature-top">
+            <span class="tag tag-accent">Flagship studio</span>
+            <span class="tag">2026</span>
+          </div>
+          <h3 class="feature-title">AudioScribe — Local-First Bilingual Neural Audiobook Studio</h3>
+          <p class="feature-text">
+            Converts English, <span class="bn" lang="bn">বাংলা</span> and mixed bilingual textbooks, papers and viva guides into natural neural audiobooks 100% locally on CPU:
+            two-column PDF geometry, math &amp; Bangla numeral verbalization, sentence-level Kokoro-82M + Meta MMS-TTS routing, progressive playback, and chaptered M4B &amp; ID3v2 MP3 mastering across Web and Android.
+          </p>
+          <ul class="metrics">
+            <li><strong>EN + বাংলা</strong><span>Kokoro + MMS-TTS</span></li>
+            <li><strong>12</strong><span>Pipeline stages</span></li>
+            <li><strong>M4B + MP3</strong><span>Chapter mastering</span></li>
+          </ul>
+          <ul class="chips chips-sm">
+            <li>TypeScript</li><li>WebAssembly ONNX</li><li>Kokoro-82M</li><li>Meta MMS-TTS</li><li>Capacitor Android</li>
+          </ul>
+          <div class="feature-actions">
+            <a class="btn btn-primary btn-sm" href="https://rezvi3.github.io/audioscribe/" target="_blank" rel="noopener noreferrer">Launch studio <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/rezvi3/audioscribe/releases/latest/download/AudioScribe-v2.0.0.apk" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download APK</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/rezvi3/audioscribe" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+          </div>
+        </div>
+      </article>
+
       <!-- More builds -->
       <h3 class="subhead" data-reveal>More builds <span class="muted">— in progress &amp; experiments</span></h3>
       <div class="project-grid">
-        <article class="card project" data-reveal>
-          <div class="project-top">
-            <svg class="project-icon" aria-hidden="true"><use href="#i-headphones"/></svg>
-            <span class="tag tag-progress">In development</span>
-          </div>
-          <h4 class="project-title">AudioScribe</h4>
-          <p class="project-text">A local-first AI audiobook generator that turns textbooks, papers and lecture notes into natural neural audio — entirely on-device, with a math-aware speech normaliser and progressive playback.</p>
-          <ul class="chips chips-sm"><li>WebAssembly TTS</li><li>PWA</li><li>Capacitor</li></ul>
-        </article>
-
         <article class="card project" data-reveal>
           <div class="project-top">
             <svg class="project-icon" aria-hidden="true"><use href="#i-bridge"/></svg>
